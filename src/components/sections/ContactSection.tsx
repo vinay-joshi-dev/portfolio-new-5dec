@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { EXHIBITION_CONFIG } from "@/config/exhibition";
 import { MagneticElement } from "@/components/ui/MagneticElement";
 import { SplitText } from "@/components/ui/SplitText";
@@ -83,7 +83,7 @@ export function ContactSection() {
   return (
     <footer
       id="room-07"
-      className="relative bg-ink text-ivory px-5 pt-28 pb-14 sm:px-8 lg:px-14 overflow-hidden"
+      className="relative bg-ink text-ivory px-4 pt-28 pb-14 sm:px-8 lg:px-14 overflow-x-clip"
     >
       <div className="mx-auto max-w-[90rem] space-y-16">
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs tracking-[0.22em] uppercase text-silver">
@@ -93,7 +93,7 @@ export function ContactSection() {
 
         <div className="grid gap-10 lg:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-end">
           <div className="min-w-0 space-y-8">
-            <h2 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(1.75rem,4.5vw,4.75rem)]">
+            <h2 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(1.5rem,4.5vw,4.75rem)]">
               <SplitText
                 as="span"
                 text={"HAVE SOMETHING\nINTERESTING\nIN MIND?"}

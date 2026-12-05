@@ -15,7 +15,7 @@ export function WorksExhibitionSection() {
   return (
     <section
       id="room-03"
-      className="relative bg-ivory text-ink museum-grid px-5 py-24 sm:px-8 lg:px-14 border-b border-ink/20"
+      className="relative bg-ivory text-ink museum-grid px-4 py-24 sm:px-8 lg:px-14 border-b border-ink/20 overflow-x-clip"
     >
       <div className="mx-auto max-w-[90rem] space-y-16">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/20 pb-8">
@@ -26,7 +26,7 @@ export function WorksExhibitionSection() {
             <SplitText
               as="h2"
               text="DIGITAL EXHIBITION"
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight"
+              className="font-display text-[clamp(1.8rem,5vw,3.75rem)] font-extrabold tracking-tight"
             />
           </div>
           <p className="max-w-sm font-mono text-xs uppercase tracking-[0.16em] text-ink-muted leading-relaxed">
@@ -60,7 +60,7 @@ export function WorksExhibitionSection() {
                       number={work.number}
                     />
                   </Link>
-                  <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] uppercase text-ink-muted">
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] uppercase text-ink-muted">
                     <span>{work.visualCaption}</span>
                     <span>{work.yearLabel}</span>
                   </div>
@@ -73,20 +73,20 @@ export function WorksExhibitionSection() {
                     isEven ? "lg:order-1 lg:pr-6" : "lg:order-2 lg:pl-6"
                   )}
                 >
-                  <div className="flex items-baseline justify-between border-b border-ink/20 pb-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/20 pb-3">
                     <span
                       className="font-serif text-6xl sm:text-7xl leading-none"
                       style={{ color: work.accentColor }}
                     >
                       {work.number}
                     </span>
-                    <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-ink-muted text-right">
+                    <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-ink-muted sm:text-right">
                       {work.category}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+                    <h3 className="font-display text-[clamp(1.45rem,4.5vw,3rem)] font-extrabold tracking-tight break-words">
                       <Link
                         href={`/works/${work.slug}`}
                         className="hover:text-orange transition-colors"

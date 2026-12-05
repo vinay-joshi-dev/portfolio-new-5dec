@@ -73,7 +73,7 @@ export function SplitText({
   return (
     <Tag
       ref={rootRef as never}
-      className={cn("block", className)}
+      className={cn("block max-w-full", className)}
       aria-label={text.replace(/\n/g, " ")}
     >
       {lines.map((line, lineIdx) => {
@@ -81,11 +81,11 @@ export function SplitText({
           mode === "chars" ? Array.from(line) : line.split(" ").filter(Boolean);
 
         return (
-          <span key={`line-${lineIdx}`} className="block overflow-hidden">
+          <span key={`line-${lineIdx}`} className="block max-w-full overflow-hidden">
             {units.map((unit, unitIdx) => (
               <span
                 key={`unit-${lineIdx}-${unitIdx}`}
-                className="inline-block overflow-hidden align-top"
+                className="inline-block max-w-full overflow-hidden align-top"
               >
                 <span
                   data-split-token

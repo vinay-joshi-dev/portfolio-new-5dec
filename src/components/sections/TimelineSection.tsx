@@ -48,7 +48,7 @@ export function TimelineSection() {
   return (
     <section
       id="room-06"
-      className="relative bg-paper text-ink px-5 py-24 sm:px-8 lg:px-14 border-b border-ink/20"
+      className="relative bg-paper text-ink px-4 py-24 sm:px-8 lg:px-14 border-b border-ink/20 overflow-x-clip"
     >
       <div className="paper-grain pointer-events-none absolute inset-0 opacity-60" />
 
@@ -61,7 +61,7 @@ export function TimelineSection() {
             <SplitText
               as="h2"
               text="EVOLUTION IN PRACTICE"
-              className="font-serif text-5xl sm:text-7xl leading-none"
+              className="font-serif text-[clamp(2rem,5.5vw,4.5rem)] leading-none"
             />
           </div>
           <p className="max-w-sm font-mono text-xs uppercase tracking-[0.16em] text-ink-muted leading-relaxed">
@@ -96,7 +96,7 @@ export function TimelineSection() {
                       isRight ? "md:col-start-2 md:ml-10" : "md:col-start-1 md:mr-10"
                     )}
                   >
-                    <div className="flex items-baseline justify-between border-b border-ink/15 pb-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/15 pb-3">
                       <span className="font-serif text-6xl sm:text-7xl leading-none text-orange">
                         {phase.marker}
                       </span>

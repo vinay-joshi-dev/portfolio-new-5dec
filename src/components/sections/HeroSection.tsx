@@ -25,7 +25,7 @@ export function HeroSection() {
         const ny = (event.clientY - rect.top) / rect.height - 0.5;
         setPointerOffset({ x: nx, y: ny });
       }}
-      className="relative min-h-screen overflow-hidden bg-ivory text-ink museum-grid pt-20 pb-12 px-5 sm:px-8 lg:px-14 border-b border-ink/20 flex flex-col justify-between"
+      className="relative min-h-screen overflow-x-clip bg-ivory text-ink museum-grid pt-20 pb-12 px-4 sm:px-8 lg:px-14 border-b border-ink/20 flex flex-col justify-between"
     >
       <div className="paper-grain pointer-events-none absolute inset-0 opacity-65" />
 
@@ -52,7 +52,7 @@ export function HeroSection() {
             </span>
           </div>
 
-          <h1 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(1.85rem,4.8vw,5rem)] break-words">
+          <h1 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(1.5rem,4.7vw,5rem)] break-words">
             <SplitText
               as="span"
               text={"I TURN IMPOSSIBLE IDEAS INTO INTERACTIVE REALITIES."}

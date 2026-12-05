@@ -41,7 +41,7 @@ export function ExpertiseMatrixSection() {
   return (
     <section
       id="room-05"
-      className="relative bg-ivory text-ink museum-grid px-5 py-24 sm:px-8 lg:px-14 border-b border-ink/20"
+      className="relative bg-ivory text-ink museum-grid px-4 py-24 sm:px-8 lg:px-14 border-b border-ink/20 overflow-x-clip"
     >
       <div className="mx-auto max-w-[90rem] space-y-12">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/20 pb-8">
@@ -52,7 +52,7 @@ export function ExpertiseMatrixSection() {
             <SplitText
               as="h2"
               text="PERIODIC TABLE OF SYSTEMS"
-              className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight"
+              className="font-display text-[clamp(1.65rem,4.8vw,3.75rem)] font-extrabold tracking-tight"
             />
           </div>
 
@@ -143,16 +143,16 @@ export function ExpertiseMatrixSection() {
             aria-live="polite"
             className="min-w-0 border-2 border-ink bg-paper p-6 sm:p-8 space-y-6 lg:sticky lg:top-24"
           >
-            <div className="flex items-center justify-between border-b border-ink/20 pb-3 font-mono text-[11px] tracking-[0.2em] uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/20 pb-3 font-mono text-[11px] tracking-[0.2em] uppercase">
               <span className="text-orange">ELEMENT {selected.atomicNumber}</span>
               <span className="text-ink-muted">{selected.categoryLabel}</span>
             </div>
 
-            <div className="flex items-baseline gap-4">
-              <span className="font-serif text-6xl text-ink leading-none">
+            <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
+              <span className="font-serif text-5xl sm:text-6xl text-ink leading-none">
                 {selected.symbol}
               </span>
-              <h3 className="font-display text-3xl font-extrabold tracking-tight">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight break-words">
                 {selected.name}
               </h3>
             </div>

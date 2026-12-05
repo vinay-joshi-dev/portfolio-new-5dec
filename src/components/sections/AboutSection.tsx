@@ -10,7 +10,7 @@ export function AboutSection() {
   return (
     <section
       id="room-02"
-      className="relative bg-paper text-ink px-5 py-24 sm:px-8 lg:px-14 border-b border-ink/20 overflow-hidden"
+      className="relative bg-paper text-ink px-4 py-24 sm:px-8 lg:px-14 border-b border-ink/20 overflow-x-clip"
     >
       <div className="paper-grain pointer-events-none absolute inset-0 opacity-60" />
 
@@ -33,7 +33,7 @@ export function AboutSection() {
           <SplitText
             as="h2"
             text={EXHIBITION_CONFIG.about.headline}
-            className="font-serif text-4xl sm:text-6xl xl:text-[4.75rem] leading-[0.94] tracking-tight"
+            className="font-serif text-[clamp(2rem,5.5vw,4.75rem)] leading-[0.94] tracking-tight"
           />
 
           <div className="grid gap-8 sm:grid-cols-2 pt-4 border-t border-ink/20">

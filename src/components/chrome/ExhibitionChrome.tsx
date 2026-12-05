@@ -26,12 +26,12 @@ export function ExhibitionChrome() {
             : "bg-ivory/92 text-ink border-ink/15"
         )}
       >
-        <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <div className="flex items-center gap-4">
+        <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-2 sm:gap-4 px-4 py-3 sm:px-8">
+          <div className="min-w-0 flex items-center gap-4">
             <a
               href="#room-01"
               data-cursor="HOME"
-              className="font-mono text-xs tracking-[0.22em] uppercase font-medium hover:text-orange transition-colors"
+              className="truncate font-mono text-xs tracking-[0.2em] sm:tracking-[0.22em] uppercase font-medium hover:text-orange transition-colors"
             >
               {EXHIBITION_CONFIG.artistName}
             </a>
@@ -47,7 +47,7 @@ export function ExhibitionChrome() {
             <span className="opacity-80">{activeTitle}</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="shrink-0 flex items-center gap-3">
             <span className="hidden sm:inline font-mono text-[11px] tracking-[0.16em] opacity-70">
               {String(Math.round(progress * 100)).padStart(3, "0")}%
             </span>

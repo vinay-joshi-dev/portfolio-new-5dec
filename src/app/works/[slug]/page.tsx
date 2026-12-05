@@ -42,7 +42,7 @@ export default async function WorkDetailPage({
   return (
     <main
       id="exhibition-main"
-      className="min-h-screen bg-ivory text-ink museum-grid px-5 py-14 sm:px-8 lg:px-14"
+      className="min-h-screen bg-ivory text-ink museum-grid px-4 py-14 sm:px-8 lg:px-14 overflow-x-clip"
     >
       <div className="mx-auto max-w-5xl space-y-12">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/20 pb-4">
@@ -64,7 +64,7 @@ export default async function WorkDetailPage({
           <div className="font-mono text-xs tracking-[0.2em] uppercase text-ink-muted">
             PLATE {work.number}
           </div>
-          <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight">
+          <h1 className="font-display text-[clamp(1.6rem,5.5vw,3.75rem)] font-extrabold tracking-tight break-words">
             {work.title}
           </h1>
           <p className="font-editorial text-2xl italic text-ink-muted">

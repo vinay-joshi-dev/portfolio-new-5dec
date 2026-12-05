@@ -177,7 +177,7 @@ export function BeyondInterfaceSection() {
   return (
     <section
       id="room-04"
-      className="relative bg-ink text-ivory museum-grid-dark py-24 px-5 sm:px-8 lg:px-14 border-b border-ivory/15 overflow-hidden"
+      className="relative bg-ink text-ivory museum-grid-dark py-24 px-4 sm:px-8 lg:px-14 border-b border-ivory/15 overflow-x-clip"
     >
       <div className="mx-auto max-w-[90rem] space-y-16">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ivory/15 pb-8">
@@ -188,7 +188,7 @@ export function BeyondInterfaceSection() {
             <SplitText
               as="h2"
               text="BEYOND THE INTERFACE."
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight"
+              className="font-display text-[clamp(1.65rem,4.8vw,3.75rem)] font-extrabold tracking-tight"
             />
           </div>
           <p className="max-w-sm font-mono text-xs uppercase tracking-[0.16em] text-silver leading-relaxed">
@@ -200,7 +200,7 @@ export function BeyondInterfaceSection() {
         {/* Interactive Particle Field + 3D Object */}
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
           <div className="min-w-0 relative border border-ivory/25 bg-ink overflow-hidden min-h-[320px] sm:min-h-[420px]">
-            <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-silver pointer-events-none">
+            <div className="absolute top-4 left-4 right-4 z-10 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-silver pointer-events-none">
               <span>EXP 01 // PARTICLE INTERFERENCE</span>
               <span>MOVE OR CLICK FIELD</span>
             </div>
@@ -262,7 +262,7 @@ export function BeyondInterfaceSection() {
             EXP 02 // POINTER-RESPONSIVE TYPOGRAPHY (HOVER ACROSS)
           </div>
           <div
-            className="font-serif italic text-3xl sm:text-5xl lg:text-6xl leading-none transition-transform duration-150 ease-out text-ivory"
+            className="font-serif italic text-[clamp(1.6rem,5vw,3.75rem)] leading-none transition-transform duration-150 ease-out text-ivory"
             style={{
               transform: reducedMotion
                 ? undefined
@@ -276,7 +276,7 @@ export function BeyondInterfaceSection() {
 
         {/* Horizontal Scroll Exhibition Track */}
         <div ref={pinWrapRef} className="space-y-5 overflow-hidden">
-          <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.2em] uppercase text-silver">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.2em] uppercase text-silver">
             <span>EXP 04 // HORIZONTAL EXHIBITION RAIL</span>
             <span className="text-orange">SCROLL DRIVEN</span>
           </div>
@@ -288,9 +288,9 @@ export function BeyondInterfaceSection() {
             {BEYOND_EXPERIMENTS.map((item) => (
               <article
                 key={item.index}
-                className="border border-ivory/25 bg-ink p-6 sm:p-8 md:w-[380px] lg:w-[440px] shrink-0 flex flex-col justify-between min-h-[240px]"
+                className="min-w-0 border border-ivory/25 bg-ink p-5 sm:p-8 md:w-[380px] lg:w-[440px] shrink-0 flex flex-col justify-between min-h-[240px]"
               >
-                <div className="flex items-baseline justify-between border-b border-ivory/15 pb-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ivory/15 pb-3">
                   <span className="font-serif text-5xl text-orange">
                     {item.index}
                   </span>
