@@ -21,7 +21,7 @@ export function WorksExhibitionSection() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-ink/20 pb-8">
           <div>
             <span className="font-mono text-xs tracking-[0.22em] uppercase text-orange block mb-3">
-              ROOM 03 {"//"} SELECTED WORK
+              ROOM 03 {"//"} REAL-WORLD PROJECTS
             </span>
             <SplitText
               as="h2"

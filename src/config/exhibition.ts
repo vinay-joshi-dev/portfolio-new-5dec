@@ -61,7 +61,7 @@ export const EXHIBITION_CONFIG = {
   hero: {
     headline: "I TURN IMPOSSIBLE IDEAS INTO INTERACTIVE REALITIES.",
     subtitle: "Software Engineer / Creative Developer / Digital Problem Solver",
-    availability: "AVAILABLE FOR SELECTED WORK",
+    availability: "OPEN TO FULL-STACK & AI PROJECTS",
     annotations: [
       "FIG 01 // SPATIAL GEOMETRY",
       "SWISS GRID + BRUTALIST TYPE",

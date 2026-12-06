@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BEYOND_EXPERIMENTS } from "@/config/exhibition";
 import { LazySculpture } from "@/components/three/LazySculpture";
 import { SplitText } from "@/components/ui/SplitText";
+import { TextParticleDissolve } from "@/components/ui/TextParticleDissolve";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,7 +33,6 @@ export function BeyondInterfaceSection() {
     y: 0,
     active: false,
   });
-  const [typeMotion, setTypeMotion] = useState({ skew: 0, tracking: 0 });
   const [pulseCount, setPulseCount] = useState(0);
 
   const pinWrapRef = useRef<HTMLDivElement | null>(null);
@@ -192,8 +192,7 @@ export function BeyondInterfaceSection() {
             />
           </div>
           <p className="max-w-sm font-mono text-xs uppercase tracking-[0.16em] text-silver leading-relaxed">
-            GENERATIVE PARTICLE FIELD, POINTER-RESPONSIVE TYPE, PROCEDURAL 3D
-            FORM, AND HORIZONTAL SCROLL CHOREOGRAPHY.
+           FULL-STACK ENGINEERING, AI-POWERED APPLICATIONS, SCALABLE SYSTEM ARCHITECTURE, AND MODERN WEB EXPERIENCES.
           </p>
         </div>
 
@@ -242,36 +241,16 @@ export function BeyondInterfaceSection() {
           </div>
         </div>
 
-        {/* Mouse-Responsive Typography */}
-        <div
-          data-cursor="DISTORT"
-          onMouseMove={(event) => {
-            if (reducedMotion) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            const nx = (event.clientX - rect.left) / rect.width - 0.5;
-            const ny = (event.clientY - rect.top) / rect.height - 0.5;
-            setTypeMotion({
-              skew: Number((nx * 14).toFixed(2)),
-              tracking: Number((ny * 0.14).toFixed(3)),
-            });
-          }}
-          onMouseLeave={() => setTypeMotion({ skew: 0, tracking: 0 })}
-          className="border border-ivory/20 bg-ivory/[0.03] p-6 sm:p-10 overflow-hidden select-none"
-        >
+        {/* Text Particle Disintegration & Reconstruction */}
+        <div className="border border-ivory/20 bg-ivory/[0.03] p-6 sm:p-10 select-none">
           <div className="font-mono text-[10px] tracking-[0.22em] uppercase text-silver mb-4">
-            EXP 02 // POINTER-RESPONSIVE TYPOGRAPHY (HOVER ACROSS)
+            EXP 02 // TEXT PARTICLE DISINTEGRATION (HOVER OR TAP)
           </div>
-          <div
-            className="font-serif italic text-[clamp(1.6rem,5vw,3.75rem)] leading-none transition-transform duration-150 ease-out text-ivory"
-            style={{
-              transform: reducedMotion
-                ? undefined
-                : `skewX(${typeMotion.skew}deg)`,
-              letterSpacing: reducedMotion ? undefined : `${typeMotion.tracking}em`,
-            }}
-          >
-            FORM RESPONDS TO PRESENCE.
-          </div>
+          <TextParticleDissolve accentColor="#FF5429" cursorLabel="DISSOLVE">
+            <div className="font-serif italic text-[clamp(1.6rem,5vw,3.75rem)] leading-none text-ivory">
+              FORM RESPONDS TO PRESENCE.
+            </div>
+          </TextParticleDissolve>
         </div>
 
         {/* Horizontal Scroll Exhibition Track */}

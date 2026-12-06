@@ -56,7 +56,7 @@ export function ExhibitionChrome() {
               onClick={() => setIndexOpen((prev) => !prev)}
               aria-expanded={indexOpen}
               aria-controls="exhibition-index-drawer"
-              data-cursor={indexOpen ? "CLOSE" : "INDEX"}
+              data-cursor={indexOpen ? "CLOSE" : "OPEN"}
               className={cn(
                 "inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors",
                 isDark
@@ -65,7 +65,7 @@ export function ExhibitionChrome() {
               )}
             >
               {indexOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
-              <span>{indexOpen ? "CLOSE" : "CATALOG"}</span>
+              <span>{indexOpen ? "CLOSE" : "MENU"}</span>
             </button>
           </div>
         </div>

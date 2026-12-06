@@ -83,10 +83,7 @@ export function AboutSection() {
             <circle cx="154" cy="350" r="26" fill="#F0EDE5" />
           </svg>
 
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
-            <span>LOGIC + INTUITION</span>
-            <span className="text-ink-muted">SWISS / BRUTALIST</span>
-          </div>
+         
         </div>
       </div>
     </section>
