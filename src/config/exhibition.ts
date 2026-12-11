@@ -86,9 +86,9 @@ export const EXHIBITION_CONFIG = {
    */
   contact: {
     email: "vinayj351@gmail.com",
-    linkedin: "Vinay Joshi",
-    github: "vinay-joshi-dev",
-      } satisfies ContactLinksConfig,
+    linkedin: "https://www.linkedin.com/in/vinay-joshi-577a66307/",
+    github: "https://github.com/vinay-joshi-dev",
+  } satisfies ContactLinksConfig,
 };
 
 export const EXHIBITION_ROOMS: ExhibitionRoom[] = [
