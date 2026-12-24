@@ -1,199 +1,124 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
-import { EXHIBITION_CONFIG } from "@/config/exhibition";
-import { MagneticElement } from "@/components/ui/MagneticElement";
-import { SplitText } from "@/components/ui/SplitText";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const CONTACT_CHANNELS = [
-  {
-    key: "email",
-    label: "EMAIL",
-    value: EXHIBITION_CONFIG.contact.email,
-    href: EXHIBITION_CONFIG.contact.email
-      ? `mailto:${EXHIBITION_CONFIG.contact.email}`
-      : null,
-    hint: "Direct correspondence",
-  },
-  {
-    key: "linkedin",
-    label: "LINKEDIN",
-    value: EXHIBITION_CONFIG.contact.linkedin,
-    href: EXHIBITION_CONFIG.contact.linkedin,
-    hint: "Professional profile",
-  },
-  {
-    key: "github",
-    label: "GITHUB",
-    value: EXHIBITION_CONFIG.contact.github,
-    href: EXHIBITION_CONFIG.contact.github,
-    hint: "Repositories & code",
-  },
-];
+import { SITE_CONFIG } from "@/data/portfolio";
+import { FadeIn } from "@/components/FadeIn";
+import { SectionHeader } from "@/components/SectionHeader";
 
 /**
- * Room 07 — Closing Exhibition Scene ("HAVE SOMETHING INTERESTING IN MIND?")
+ * Section 10 — Contact: Direct email, copy-to-clipboard, LinkedIn, GitHub, and minimal footer.
  */
 export function ContactSection() {
-  const reducedMotion = useReducedMotion();
-  const closingRuleRef = useRef<HTMLDivElement | null>(null);
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (reducedMotion || !closingRuleRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        closingRuleRef.current,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.1,
-          ease: "power3.out",
-          transformOrigin: "left center",
-          scrollTrigger: {
-            trigger: closingRuleRef.current,
-            start: "top 90%",
-            once: true,
-          },
-        },
-      );
-    });
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  const handleCopyBrief = async () => {
-    const template = `Hi Vinay — I'd love to discuss an engineering/creative collaboration.`;
+  const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(template);
-      setCopiedPrompt(true);
-      window.setTimeout(() => setCopiedPrompt(false), 2200);
+      await navigator.clipboard.writeText(SITE_CONFIG.contact.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopiedPrompt(false);
+      setCopied(false);
     }
   };
 
   return (
-    <footer
-      id="room-07"
-      className="relative bg-ink text-ivory px-4 pt-28 pb-14 sm:px-8 lg:px-14 overflow-x-clip"
-    >
-      <div className="mx-auto max-w-[90rem] space-y-16">
-        <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs tracking-[0.22em] uppercase text-silver">
-          <span className="text-orange">ROOM 07 {"//"} CLOSING SCENE</span>
-          <span>{EXHIBITION_CONFIG.hero.availability}</span>
-        </div>
+    <footer id="contact" className="border-t border-border pt-20 pb-12 sm:pt-24">
+      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+        <FadeIn className="space-y-12">
+          <SectionHeader
+            number="10"
+            title="Contact"
+            subtitle={SITE_CONFIG.contact.subheadline}
+          />
 
-        <div className="grid gap-10 lg:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-end">
-          <div className="min-w-0 space-y-8">
-            <h2 className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.9] text-[clamp(1.5rem,4.5vw,4.75rem)]">
-              <SplitText
-                as="span"
-                text={"HAVE SOMETHING\nINTERESTING\nIN MIND?"}
-                mode="words"
-                stagger={0.05}
-              />
-            </h2>
+          <div className="grid gap-8 md:grid-cols-12 items-start">
+            <div className="md:col-span-7 space-y-6">
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+                {SITE_CONFIG.contact.headline}
+              </h3>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <MagneticElement>
-                {EXHIBITION_CONFIG.contact.email ? (
-                  <a
-                    href={`mailto:${EXHIBITION_CONFIG.contact.email}`}
-                    data-cursor="DISPATCH"
-                    className="inline-flex items-center gap-3 bg-orange text-ivory px-6 py-4 font-mono text-xs tracking-[0.2em] uppercase hover:bg-ivory hover:text-ink transition-colors"
-                  >
-                    <Mail className="h-4 w-4" />
-                    <span>START A CONVERSATION</span>
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    data-cursor="COPY BRIEF"
-                    onClick={handleCopyBrief}
-                    className="inline-flex items-center gap-3 bg-orange text-ivory px-6 py-4 font-mono text-xs tracking-[0.2em] uppercase hover:bg-ivory hover:text-ink transition-colors"
-                  >
-                    {copiedPrompt ? (
-                      <Check className="h-4 w-4" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                    <span>
-                      {copiedPrompt
-                        ? "INTRO BRIEF COPIED"
-                        : "COPY INTRO DISPATCH"}
-                    </span>
-                  </button>
-                )}
-              </MagneticElement>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-surface hover:bg-ink/90 transition-colors"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>Send Email</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 font-mono text-xs text-ink hover:border-border-strong hover:bg-surface-subtle transition-colors"
+                >
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5 text-ink-subtle" aria-hidden="true" />
+                  )}
+                  <span>{copied ? "Copied email" : SITE_CONFIG.contact.email}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="md:col-span-5 divide-y divide-border rounded-xl border border-border bg-surface">
+              {[
+                {
+                  label: "Email",
+                  value: SITE_CONFIG.contact.email,
+                  href: `mailto:${SITE_CONFIG.contact.email}`,
+                  external: false,
+                },
+                {
+                  label: "LinkedIn",
+                  value: "linkedin.com/in/vinay-joshi-577a66307",
+                  href: SITE_CONFIG.contact.linkedin,
+                  external: true,
+                },
+                {
+                  label: "GitHub",
+                  value: "github.com/vinay-joshi-dev",
+                  href: SITE_CONFIG.contact.github,
+                  external: true,
+                },
+              ].map((channel) => (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={channel.external ? "noopener noreferrer" : undefined}
+                  className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-surface-subtle transition-colors first:rounded-t-xl last:rounded-b-xl"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-medium text-ink">
+                      {channel.label}
+                    </div>
+                    <div className="truncate font-mono text-xs text-ink-muted">
+                      {channel.value}
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-ink-subtle"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Dispatch Directory */}
-          <div className="min-w-0 border border-ivory/20 bg-ivory/[0.03] p-5 sm:p-8 divide-y divide-ivory/15">
-            {CONTACT_CHANNELS.map((channel) => (
-              <div
-                key={channel.key}
-                className="py-4 first:pt-0 last:pb-0 flex flex-wrap items-center justify-between gap-3"
-              >
-                <div className="min-w-0">
-                  <div className="font-mono text-xs tracking-[0.18em] uppercase text-ivory">
-                    {channel.label}
-                  </div>
-                  <div className="font-mono text-[11px] text-silver mt-0.5">
-                    {channel.hint}
-                  </div>
-                </div>
-
-                {channel.href ? (
-                  <a
-                    href={channel.href}
-                    target={channel.key === "email" ? undefined : "_blank"}
-                    rel={
-                      channel.key === "email"
-                        ? undefined
-                        : "noopener noreferrer"
-                    }
-                    data-cursor="OPEN"
-                    className="shrink-0 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-orange hover:text-ivory transition-colors"
-                  >
-                    <span>OPEN</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                ) : (
-                  <span className="shrink-0 font-mono text-[10px] tracking-[0.16em] uppercase text-silver/70 border border-ivory/15 px-2.5 py-1 whitespace-nowrap">
-                    SET IN CONFIG
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-6 pt-6">
-          <div ref={closingRuleRef} className="h-[2px] w-full bg-orange" />
-
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.2em] uppercase text-silver">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8 text-xs text-ink-subtle">
             <span>
-              {EXHIBITION_CONFIG.artistName} {"//"}{" "}
-              {EXHIBITION_CONFIG.profession}
+              {SITE_CONFIG.name} · {SITE_CONFIG.title} · {SITE_CONFIG.location}
             </span>
             <a
-              href="#room-01"
-              data-cursor="TOP"
-              className="hover:text-orange transition-colors"
+              href="#hero"
+              className="font-mono hover:text-ink transition-colors"
             >
-              RETURN TO ENTRANCE ↑
+              Back to top ↑
             </a>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Vinay Joshi — Software Engineer & Creative Developer | Experimental Digital Portfolio";
+  "Vinay Joshi — Software Engineer, Full-Stack Developer & AI Engineer";
 export const size = {
   width: 1200,
   height: 630,
@@ -17,46 +17,52 @@ export default function Image() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#F0EDE5",
-        color: "#171717",
-        padding: "56px",
-        border: "8px solid #171717",
+        backgroundColor: "#FAFAFA",
+        color: "#09090B",
+        padding: "64px 72px",
+        border: "1px solid #E4E4E7",
       }}
     >
       <div
         style={{
           display: "flex",
           justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: "1px solid #E4E4E7",
+          paddingBottom: "24px",
           fontSize: 18,
-          letterSpacing: "0.2em",
-          color: "#55524B",
+          letterSpacing: "0.08em",
+          color: "#52525B",
         }}
       >
-        <span>DIGITAL EXHIBITION // PORTFOLIO</span>
-        <span style={{ color: "#FF5429" }}>VINAY JOSHI</span>
+        <span>VINAY JOSHI // PORTFOLIO</span>
+        <span>INDIA · AVAILABLE</span>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
         <div
           style={{
             display: "flex",
-            fontSize: 92,
-            fontWeight: 800,
-            lineHeight: 0.92,
+            fontSize: 88,
+            fontWeight: 600,
+            lineHeight: 1,
             letterSpacing: "-0.04em",
+            color: "#09090B",
           }}
         >
-          VINAY JOSHI
+          <span>Vinay Joshi</span>
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: 32,
-            fontStyle: "italic",
-            color: "#2744D6",
+            fontSize: 30,
+            fontWeight: 400,
+            color: "#52525B",
+            maxWidth: "880px",
+            lineHeight: 1.35,
           }}
         >
-          I TURN IMPOSSIBLE IDEAS INTO INTERACTIVE REALITIES.
+          Software Engineer building full-stack web applications, SaaS products, and practical AI-powered systems.
         </div>
       </div>
 
@@ -64,18 +70,16 @@ export default function Image() {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          borderTop: "2px solid #171717",
-          paddingTop: "20px",
-          fontSize: 16,
-          letterSpacing: "0.14em",
+          borderTop: "1px solid #E4E4E7",
+          paddingTop: "24px",
+          fontSize: 18,
+          color: "#52525B",
         }}
       >
-        <span>
-          SOFTWARE ENGINEER / CREATIVE DEVELOPER / DIGITAL PROBLEM SOLVER
-        </span>
-        <span style={{ color: "#FF5429" }}>ROOMS 01 — 07</span>
+        <span>Full-Stack Developer at DuoChat</span>
+        <span>github.com/vinay-joshi-dev</span>
       </div>
     </div>,
-    { ...size },
+    { ...size }
   );
 }

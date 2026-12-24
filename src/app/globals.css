@@ -1,109 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #F0EDE5;
-  --paper: #E5E1D7;
-  --ink: #171717;
-  --ink-muted: #55524B;
-  --silver: #A7A49D;
-  --orange: #FF5429;
-  --cobalt: #2744D6;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --ink: #09090b;
+  --ink-muted: #52525b;
+  --ink-subtle: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #09090b;
+  --emerald: #10b981;
 }
 
 @theme inline {
-  --color-ivory: var(--ivory);
-  --color-paper: var(--paper);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
-  --color-silver: var(--silver);
-  --color-orange: var(--orange);
-  --color-cobalt: var(--cobalt);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-emerald: var(--emerald);
 
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-editorial: var(--font-cormorant), Georgia, serif;
-  --font-display: var(--font-syne), system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
-  --font-hand: var(--font-caveat), cursive;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
-  background-color: var(--ivory);
+  background-color: var(--bg);
   color: var(--ink);
-  scroll-behavior: auto;
-  overflow-x: clip;
-  max-width: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--ivory);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: clip;
-  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: var(--orange);
-  color: var(--ivory);
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--ivory);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--ink);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--orange);
-}
-
-/* Archival film & paper grain overlay */
-.paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.34'/%3E%3C/svg%3E");
-}
-
-/* Swiss architectural baseline grid */
-.museum-grid {
-  background-image:
-    linear-gradient(to right, rgba(23, 23, 23, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 23, 23, 0.055) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-.museum-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(240, 237, 229, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(240, 237, 229, 0.065) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-.vertical-specimen {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
+  background-color: #18181b;
+  color: #fafafa;
 }
 
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
-@media (pointer: fine) {
-  .art-cursor-enabled,
-  .art-cursor-enabled * {
-    cursor: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -111,5 +68,16 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+    color: #09090b;
+  }
+
+  .no-print {
+    display: none !important;
   }
 }

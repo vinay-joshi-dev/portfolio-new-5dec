@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { EXHIBITION_CONFIG } from "@/config/exhibition";
+import { SITE_CONFIG } from "@/data/portfolio";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,7 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${EXHIBITION_CONFIG.siteUrl}/sitemap.xml`,
+    sitemap: `${SITE_CONFIG.siteUrl}/sitemap.xml`,
   };
 }
-
