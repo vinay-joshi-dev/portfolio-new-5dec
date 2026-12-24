@@ -124,6 +124,7 @@ export async function getGitHubProfile(): Promise<GitHubProfileSnapshot> {
       }
     }
 
+    const excludedOssRepos = new Set(["lingdojo/kana-dojo", "kana-dojo"]);
     const contributions: OpenSourceContribution[] = [];
     const seenRepoNames = new Set<string>();
 
@@ -131,7 +132,12 @@ export async function getGitHubProfile(): Promise<GitHubProfileSnapshot> {
       const prsData = (await prsRes.json()) as GitHubPrSearchResponse;
       for (const pr of prsData.items) {
         const fullName = repoFullNameFromUrl(pr.repository_url);
-        if (fullName.startsWith(`${GITHUB_USERNAME}/`)) continue;
+        if (
+          fullName.startsWith(`${GITHUB_USERNAME}/`) ||
+          excludedOssRepos.has(fullName.toLowerCase())
+        ) {
+          continue;
+        }
         const shortName = fullName.split("/")[1] ?? fullName;
         seenRepoNames.add(shortName.toLowerCase());
         const isMerged = Boolean(pr.pull_request?.merged_at);
@@ -148,7 +154,10 @@ export async function getGitHubProfile(): Promise<GitHubProfileSnapshot> {
 
     for (const fork of forkedRepos) {
       if (contributions.length >= 2) break;
-      if (seenRepoNames.has(fork.name.toLowerCase())) continue;
+      const lowerName = fork.name.toLowerCase();
+      if (excludedOssRepos.has(lowerName) || seenRepoNames.has(lowerName)) {
+        continue;
+      }
       contributions.push({
         repo: fork.name,
         title: `${fork.name} Open-Source Fork`,

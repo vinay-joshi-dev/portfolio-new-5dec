@@ -582,12 +582,12 @@ export const GITHUB_FALLBACK_SNAPSHOT: GitHubProfileSnapshot = {
   contributionsLastYear: 4006,
   openSourceContributions: [
     {
-      repo: "lingdojo/kana-dojo",
-      title: "feat(theme): add Fuji Shadow theme",
+      repo: "webpack/webpack.js.org",
+      title: "webpack.js.org Open-Source Fork",
       description:
-        "Merged PR #27770 adding the Fuji Shadow theme to the Next.js Japanese learning platform.",
-      badge: "Merged PR #27770",
-      url: "https://github.com/lingdojo/kana-dojo/pull/27770",
+        "Repository for webpack documentation and developer ecosystem guides.",
+      badge: "Open-Source Fork",
+      url: "https://github.com/vinay-joshi-dev/webpack.js.org",
     },
     {
       repo: "excalidraw/excalidraw",
