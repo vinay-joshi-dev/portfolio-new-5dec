@@ -1,4 +1,4 @@
-<img width="1354" height="600" alt="image" src="https://github.com/user-attachments/assets/3f0bda0c-bd5c-4929-822a-6405a4c26768" />
+<img width="973" height="553" alt="portfolio-new" src="https://github.com/user-attachments/assets/37d0fb30-8425-4291-8b54-23b83535a755" />
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
