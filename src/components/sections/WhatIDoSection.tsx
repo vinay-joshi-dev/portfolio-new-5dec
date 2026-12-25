@@ -7,8 +7,8 @@ import { SectionHeader } from "@/components/SectionHeader";
  */
 export function WhatIDoSection() {
   return (
-    <section id="services" className="border-t border-border py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+    <section id="services" className="arch-section">
+      <div className="arch-frame arch-frame-ticks py-20 sm:py-24">
         <FadeIn>
           <SectionHeader
             number="09"
@@ -16,11 +16,11 @@ export function WhatIDoSection() {
             subtitle="Full-stack engineering, AI applications, SaaS platforms, and maintainable software."
           />
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid sm:grid-cols-2 gap-px bg-border border border-border">
             {WHAT_I_DO.map((service) => (
               <article
                 key={service.number}
-                className="flex flex-col justify-between gap-5 rounded-xl border border-border bg-surface p-6 sm:p-7"
+                className="flex flex-col justify-between gap-5 bg-surface p-6 sm:p-7"
               >
                 <div className="space-y-2.5">
                   <span className="block font-mono text-xs text-ink-subtle">
@@ -38,7 +38,7 @@ export function WhatIDoSection() {
                   {service.capabilities.map((cap) => (
                     <li
                       key={cap}
-                      className="rounded-md border border-border bg-surface-subtle px-2.5 py-1 font-mono text-[11px] text-ink-muted"
+                      className="border border-border bg-bg px-2.5 py-1 font-mono text-[11px] text-ink-muted"
                     >
                       {cap}
                     </li>

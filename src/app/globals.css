@@ -34,6 +34,7 @@ html {
   color: var(--ink);
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  overflow-x: clip;
   color-scheme: light;
 }
 
@@ -49,6 +50,46 @@ body {
 ::selection {
   background-color: #18181b;
   color: #fafafa;
+}
+
+/* Architectural Hairline System */
+.arch-section {
+  border-top: 1px solid var(--border);
+}
+
+.arch-frame {
+  position: relative;
+  margin-inline: auto;
+  max-width: 64rem;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .arch-frame {
+    padding-inline: 2rem;
+    border-inline: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 1080px) {
+  .arch-frame-ticks::before,
+  .arch-frame-ticks::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    width: 9px;
+    height: 1px;
+    background-color: var(--border-strong);
+    pointer-events: none;
+  }
+
+  .arch-frame-ticks::before {
+    left: -9px;
+  }
+
+  .arch-frame-ticks::after {
+    right: -9px;
+  }
 }
 
 :focus-visible {

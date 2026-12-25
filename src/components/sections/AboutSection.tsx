@@ -7,8 +7,8 @@ import { SectionHeader } from "@/components/SectionHeader";
  */
 export function AboutSection() {
   return (
-    <section id="about" className="border-t border-border py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+    <section id="about" className="arch-section">
+      <div className="arch-frame arch-frame-ticks py-20 sm:py-24">
         <FadeIn>
           <SectionHeader
             number="02"
@@ -23,13 +23,18 @@ export function AboutSection() {
               ))}
             </div>
 
-            <dl className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4 rounded-xl border border-border bg-surface p-6">
+            <dl className="lg:col-span-4 border border-border bg-surface divide-y divide-border">
               {ABOUT_CONTENT.facts.map((fact) => (
-                <div key={fact.label} className="space-y-1">
+                <div
+                  key={fact.label}
+                  className="flex items-baseline justify-between gap-4 px-5 py-3.5"
+                >
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
                     {fact.label}
                   </dt>
-                  <dd className="text-sm font-medium text-ink">{fact.value}</dd>
+                  <dd className="text-sm font-medium text-ink text-right">
+                    {fact.value}
+                  </dd>
                 </div>
               ))}
             </dl>

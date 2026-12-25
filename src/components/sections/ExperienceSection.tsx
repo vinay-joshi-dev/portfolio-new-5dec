@@ -8,8 +8,8 @@ import { SectionHeader } from "@/components/SectionHeader";
  */
 export function ExperienceSection() {
   return (
-    <section id="experience" className="border-t border-border py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+    <section id="experience" className="arch-section">
+      <div className="arch-frame arch-frame-ticks py-20 sm:py-24">
         <FadeIn>
           <SectionHeader
             number="04"
@@ -17,12 +17,17 @@ export function ExperienceSection() {
             subtitle="Progression from Frontend Developer Intern to Full-Stack Developer at DuoChat."
           />
 
-          <div className="space-y-6">
+          <div className="relative space-y-6 sm:border-l sm:border-border sm:pl-8">
             {EXPERIENCE_TIMELINE.map((item) => (
               <article
                 key={item.id}
-                className="rounded-xl border border-border bg-surface p-6 sm:p-8 transition-colors hover:border-border-strong"
+                className="relative border border-border bg-surface p-6 sm:p-8 transition-colors hover:border-border-strong"
               >
+                <span
+                  className="hidden sm:block absolute -left-[33px] top-8 h-px w-8 bg-border-strong"
+                  aria-hidden="true"
+                />
+
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-border pb-5">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -30,7 +35,7 @@ export function ExperienceSection() {
                         {item.role}
                       </h3>
                       {item.status === "Current" ? (
-                        <span className="rounded-full bg-surface-subtle border border-border px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink">
+                        <span className="border border-border bg-surface-subtle px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink">
                           Current
                         </span>
                       ) : null}
@@ -64,7 +69,7 @@ export function ExperienceSection() {
                     {item.contributions.map((point) => (
                       <li key={point} className="flex items-start gap-2.5">
                         <span
-                          className="mt-2 h-1.5 w-1.5 rounded-full bg-ink-subtle shrink-0"
+                          className="mt-2 h-px w-2 bg-ink-subtle shrink-0"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -72,11 +77,11 @@ export function ExperienceSection() {
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap gap-2 pt-2">
+                  <div className="flex flex-wrap gap-2 border-t border-border pt-4">
                     {item.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-border bg-surface-subtle px-2.5 py-1 font-mono text-[11px] text-ink-muted"
+                        className="border border-border bg-bg px-2.5 py-1 font-mono text-[11px] text-ink-muted"
                       >
                         {tech}
                       </span>

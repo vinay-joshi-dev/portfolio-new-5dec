@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import {
@@ -17,7 +16,6 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export default function Home() {
   return (
     <>
-      <Navbar />
       <main id="main-content">
         <HeroSection />
         <AboutSection />

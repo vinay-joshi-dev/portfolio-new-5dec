@@ -248,9 +248,9 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     liveUrl: null,
   },
   {
-    slug: "sortlab",
+    slug: "sortify",
     number: "04",
-    title: "SortLab",
+    title: "Sortify",
     category: "Computer Science / Education",
     shortDescription:
       "Interactive algorithm visualization platform exploring sorting algorithms, tree traversals, and graph algorithms through step-by-step visual learning.",
@@ -299,6 +299,104 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     stack: ["TypeScript", "React 19", "WXT", "Tailwind CSS", "Zustand", "Vitest"],
     githubUrl: "https://github.com/vinay-joshi-dev/TechLens",
+    liveUrl: null,
+  },
+  {
+    slug: "traceforge",
+    number: "07",
+    title: "TraceForge",
+    category: "Distributed Systems / Observability",
+    shortDescription:
+      "Self-hosted distributed application observability, statistical anomaly detection, and evidence-based root cause investigation platform with zero external AI lock-in.",
+    contribution:
+      "Architected the end-to-end OTLP ingestion pipeline, Kafka stream processing, pure-Java statistical anomaly detectors, deterministic root cause engine, and Next.js 16 observability console.",
+    highlights: [
+      "OpenTelemetry OTLP HTTP/gRPC ingestion with Redis sliding-window rate limiting and bounded backpressure.",
+      "Pure-Java Z-score and EWMA anomaly detection across 1-minute TimescaleDB rollups and service dependency graphs.",
+      "Deterministic root cause investigation correlating failing spans, DB queries, Kafka consumer lag, and deployment markers.",
+    ],
+    stack: [
+      "Java 25",
+      "Spring Boot 4.2",
+      "Apache Kafka",
+      "TimescaleDB",
+      "Redis",
+      "OpenTelemetry",
+      "Next.js 16",
+    ],
+    githubUrl: "https://github.com/vinay-joshi-dev/traceforge",
+    liveUrl: null,
+  },
+  {
+    slug: "chronovault",
+    number: "08",
+    title: "ChronoVault",
+    category: "Systems Engineering / Storage Engine",
+    shortDescription:
+      "Local-first, content-addressed, versioned backup and snapshot storage engine built in modern C++23 with CLI and native Qt 6 desktop workbench.",
+    contribution:
+      "Engineered the streaming FastCDC chunking pipeline, BLAKE3 content-addressed storage with deduplication, Merkle-tree verification, and crash-safe SQLite WAL metadata journaling.",
+    highlights: [
+      "Streaming Gear-hash FastCDC chunking with 256-bit BLAKE3 digests, Zstandard compression, and optional libsodium encryption.",
+      "Exact reference-counted chunk deduplication with mark-and-sweep garbage collection and Merkle-tree integrity verification.",
+      "Exposed through both a deterministic CLI (`chronovault`) and a native Qt 6 Widgets desktop workbench.",
+    ],
+    stack: ["C++23", "FastCDC", "BLAKE3", "Zstandard", "SQLite WAL", "Qt 6", "CMake"],
+    githubUrl: "https://github.com/vinay-joshi-dev/vex",
+    liveUrl: null,
+  },
+  {
+    slug: "forma-ui",
+    number: "09",
+    title: "FORMA UI",
+    category: "Design System / React Component Library",
+    shortDescription:
+      "Independent, production-grade React 19 component library and design system engineered with Swiss editorial proportions, strict TypeScript APIs, and WCAG 2.2 AA accessibility.",
+    contribution:
+      "Designed and shipped the multi-package design system (`@forma-ui/tokens`, `hooks`, `icons`, `react`) alongside documentation, Storybook workbench, and Next.js/Vite consumer examples.",
+    highlights: [
+      "Light and dark Swiss editorial CSS custom property tokens paired with typed token maps.",
+      "Accessible React 19 components built on Radix UI, React Aria, and CSS Modules with 40+ 1.5px geometric SVG icons.",
+      "Framework-independent React 19 hooks, interactive playground docs, Storybook stories, and E2E-tested templates.",
+    ],
+    stack: ["TypeScript", "React 19", "Radix UI", "React Aria", "CSS Modules", "Storybook"],
+    githubUrl: "https://github.com/vinay-joshi-dev/forma-ui",
+    liveUrl: null,
+  },
+  {
+    slug: "sonora",
+    number: "10",
+    title: "Sonora",
+    category: "Full-Stack / Media Streaming Monorepo",
+    shortDescription:
+      "Production-oriented full-stack music streaming platform built in a Turborepo + pnpm monorepo featuring a persistent dual-deck HLS audio engine and FFmpeg transcoding.",
+    contribution:
+      "Built the monorepo architecture spanning a Next.js 16 web client, 19-domain NestJS + Fastify API, BullMQ + FFmpeg worker pipeline, and PostgreSQL + pgvector database.",
+    highlights: [
+      "Persistent dual-deck HLS audio player in Next.js 16 and React 19.2 backed by NestJS + Fastify REST and WebSocket APIs.",
+      "Asynchronous BullMQ workers handling FFmpeg audio transcoding, loudness analysis, and HLS packaging.",
+      "PostgreSQL full-text search (`pg_trgm`) and `pgvector` support, Better Auth, and Stripe/Razorpay billing integrations.",
+    ],
+    stack: ["Next.js 16", "NestJS", "Fastify", "Prisma", "PostgreSQL", "BullMQ", "FFmpeg"],
+    githubUrl: "https://github.com/vinay-joshi-dev/my-spotify",
+    liveUrl: null,
+  },
+  {
+    slug: "rust-expense-tracker",
+    number: "11",
+    title: "Expense Tracker CLI",
+    category: "Systems / Personal Finance CLI",
+    shortDescription:
+      "Fast, modular personal finance command-line application written in Rust with atomic local JSON persistence and exact integer-minor-unit monetary arithmetic.",
+    contribution:
+      "Implemented the Rust CLI architecture using `clap`, exact minor-unit currency handling, date/category search and summaries, CSV export, and crash-safe atomic JSON file writes.",
+    highlights: [
+      "Exact integer-minor-unit monetary arithmetic preventing floating-point rounding drift across totals and breakdowns.",
+      "Atomic local JSON persistence via temporary sibling write, sync, and rename with configurable storage paths.",
+      "Formatted UTF-8 terminal tables, date-range and keyword filtering, spending summaries, and RFC-compliant CSV export.",
+    ],
+    stack: ["Rust", "clap", "serde", "chrono", "CSV", "CLI"],
+    githubUrl: "https://github.com/vinay-joshi-dev/rust-expense-tracker",
     liveUrl: null,
   },
 ];

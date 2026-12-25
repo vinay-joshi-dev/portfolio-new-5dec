@@ -23,8 +23,8 @@ export function ContactSection() {
   };
 
   return (
-    <footer id="contact" className="border-t border-border pt-20 pb-12 sm:pt-24">
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+    <footer id="contact" className="arch-section">
+      <div className="arch-frame arch-frame-ticks pt-20 sm:pt-24">
         <FadeIn className="space-y-12">
           <SectionHeader
             number="10"
@@ -41,7 +41,7 @@ export function ContactSection() {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-surface hover:bg-ink/90 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-2.5 text-sm font-medium text-surface hover:bg-ink/90 transition-colors"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>Send Email</span>
@@ -50,19 +50,46 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 font-mono text-xs text-ink hover:border-border-strong hover:bg-surface-subtle transition-colors"
+                  className="inline-flex items-center gap-2 rounded-sm border border-border bg-surface px-4 py-2.5 font-mono text-xs text-ink hover:border-border-strong hover:bg-surface-subtle transition-colors"
                 >
                   {copied ? (
-                    <Check className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
+                    <Check
+                      className="h-3.5 w-3.5 shrink-0 text-black"
+                      aria-hidden="true"
+                    />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 text-ink-subtle" aria-hidden="true" />
+                    <Copy
+                      className="h-3.5 w-3.5 shrink-0 text-ink-subtle"
+                      aria-hidden="true"
+                    />
                   )}
-                  <span>{copied ? "Copied email" : SITE_CONFIG.contact.email}</span>
+                  <span className="grid text-left">
+                    <span
+                      className={
+                        copied
+                          ? "col-start-1 row-start-1 invisible"
+                          : "col-start-1 row-start-1"
+                      }
+                      aria-hidden={copied}
+                    >
+                      {SITE_CONFIG.contact.email}
+                    </span>
+                    <span
+                      className={
+                        copied
+                          ? "col-start-1 row-start-1"
+                          : "col-start-1 row-start-1 invisible"
+                      }
+                      aria-hidden={!copied}
+                    >
+                      Copied email
+                    </span>
+                  </span>
                 </button>
               </div>
             </div>
 
-            <div className="md:col-span-5 divide-y divide-border rounded-xl border border-border bg-surface">
+            <div className="md:col-span-5 divide-y divide-border border border-border bg-surface">
               {[
                 {
                   label: "Email",
@@ -88,7 +115,7 @@ export function ContactSection() {
                   href={channel.href}
                   target={channel.external ? "_blank" : undefined}
                   rel={channel.external ? "noopener noreferrer" : undefined}
-                  className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-surface-subtle transition-colors first:rounded-t-xl last:rounded-b-xl"
+                  className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-surface-subtle/60 transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-medium text-ink">
@@ -107,13 +134,13 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8 text-xs text-ink-subtle">
+          <div className="-mx-5 sm:-mx-8 flex flex-wrap items-center justify-between gap-4 border-t border-border bg-surface/60 px-5 sm:px-8 py-5 text-xs text-ink-subtle">
             <span>
               {SITE_CONFIG.name} · {SITE_CONFIG.title} · {SITE_CONFIG.location}
             </span>
             <a
               href="#hero"
-              className="font-mono hover:text-ink transition-colors"
+              className="sm:border-l sm:border-border sm:pl-4 font-mono hover:text-ink transition-colors"
             >
               Back to top ↑
             </a>

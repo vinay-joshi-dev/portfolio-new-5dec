@@ -8,8 +8,8 @@ import { SectionHeader } from "@/components/SectionHeader";
  */
 export function EducationSection() {
   return (
-    <section id="education" className="border-t border-border py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+    <section id="education" className="arch-section">
+      <div className="arch-frame arch-frame-ticks py-20 sm:py-24">
         <FadeIn>
           <SectionHeader
             number="07"
@@ -17,13 +17,13 @@ export function EducationSection() {
             subtitle="Academic computer science foundations and structured technical study."
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid md:grid-cols-2 gap-px bg-border border border-border">
             {EDUCATION_ITEMS.map((item) => (
               <article
                 key={item.id}
-                className="rounded-xl border border-border bg-surface p-6 sm:p-7 space-y-4"
+                className="bg-surface p-6 sm:p-7 space-y-4"
               >
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-3 border-b border-border pb-4">
                   <div className="space-y-1">
                     <h3 className="text-lg font-semibold text-ink">
                       {item.title}
@@ -50,7 +50,7 @@ export function EducationSection() {
                   {item.highlights.map((highlight) => (
                     <li key={highlight} className="flex items-start gap-2.5">
                       <span
-                        className="mt-2 h-1.5 w-1.5 rounded-full bg-ink-subtle shrink-0"
+                        className="mt-2 h-px w-2 bg-ink-subtle shrink-0"
                         aria-hidden="true"
                       />
                       <span>{highlight}</span>
